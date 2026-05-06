@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório — PMH Novo Viaduto | Abr–Mai 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <img src="assets/logo-esquina.png" alt="Esquina" style="height:56px;width:auto;">
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#metas">Metas</a></li>
+    <li><a href="#meta-ads">Meta Ads</a></li>
+    <li><a href="#google-ads">Google</a></li>
+    <li><a href="#tiktok">TikTok</a></li>
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+  </ul>
+  <button class="btn-export" onclick="document.getElementById('pdf-modal').style.display='flex'">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
+    Exportar PDF
+  </button>
+
+  <!-- PDF Modal -->
+  <div id="pdf-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#fff;border-radius:16px;padding:32px 36px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.18);font-family:'Inter',sans-serif;">
+      <div style="font-size:18px;font-weight:800;color:#111;margin-bottom:8px;">Exportar PDF</div>
+      <p style="font-size:13px;color:#666;line-height:1.6;margin-bottom:20px;">Para um PDF perfeito, sem cortes ou espaçamentos errados, use o script Puppeteer:</p>
+      <div style="background:#F4F5F8;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:12.5px;color:#111;margin-bottom:8px;">npm install</div>
+      <div style="background:#F4F5F8;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:12.5px;color:#111;margin-bottom:20px;">node generate-pdf.js</div>
+      <p style="font-size:11px;color:#aaa;margin-bottom:20px;">O PDF será salvo na pasta do relatório como <strong>PMH_Novo_Viaduto_Abr-Mai_2026.pdf</strong>.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button onclick="window.print()" style="padding:9px 18px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:12px;cursor:pointer;color:#666;">Imprimir pelo navegador</button>
+        <button onclick="document.getElementById('pdf-modal').style.display='none'" style="padding:9px 18px;border-radius:8px;border:none;background:#1A3CFF;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">Fechar</button>
+      </div>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="this.previousElementSibling.previousElementSibling.classList.toggle('active')">☰</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="inicio" class="hero">
+  <div class="hero-content">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:var(--space-lg);">
+      <img src="assets/logoPMH.png" alt="Prefeitura Municipal de Hortolândia" style="height:52px;width:auto;">
+    </div>
+    <div class="hero-badge">Esquina · Relatório de Campanha</div>
+    <p class="hero-client">Prefeitura Municipal de Hortolândia</p>
+    <h1 class="hero-title">Novo <span class="accent">Viaduto</span></h1>
+    <p class="hero-period">9 de abril – 5 de maio de 2026 &nbsp;·&nbsp; 3 plataformas &nbsp;·&nbsp; 5 objetivos de compra</p>
+
+    <div class="glass-metrics">
+      <div class="glass-card fade-in">
+        <div class="glass-label">Impressões Totais</div>
+        <div class="glass-value"><span class="count-up" data-target="983044">983.044</span></div>
+      </div>
+      <div class="glass-card fade-in">
+        <div class="glass-label">Cliques Totais</div>
+        <div class="glass-value"><span class="count-up" data-target="4711">4.711</span></div>
+      </div>
+      <div class="glass-card fade-in">
+        <div class="glass-label">ThruPlays + TrueViews</div>
+        <div class="glass-value"><span class="count-up" data-target="53032">53.032</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METAS BATIDAS ===== -->
+<section id="metas" class="section">
+  <div class="section-label">Performance Geral</div>
+  <h2 class="section-title fade-in">Metas <span style="color:var(--esq-blue)">Batidas</span></h2>
+  <p class="section-subtitle fade-in">Cada objetivo de compra monitorado individualmente. A linha branca indica onde estava a meta — o preenchimento mostra o quanto foi entregue.</p>
+
+  <div class="metas-list">
+
+    <div class="meta-item fade-in">
+      <div class="meta-header">
+        <span class="meta-platform-badge meta-platform-badge--meta">Meta Ads</span>
+        <span class="meta-label-text">CPM — Impressões</span>
+        <span class="meta-status meta-status--success">+24,2% &nbsp;✓</span>
+      </div>
+      <div class="meta-values-row">
+        <div><span class="meta-delivered count-up" data-target="347859">347.859</span><span class="meta-unit">impressões</span></div>
+        <span class="meta-goal-text">meta: 280.000</span>
+      </div>
+      <div class="meta-bar-wrap">
+        <div class="meta-bar-fill meta-bar-fill--success" data-target-width="100" style="width:0%"></div>
+        <div class="meta-bar-goal-marker" style="left:80.5%"></div>
+      </div>
+    </div>
+
+    <div class="meta-item fade-in">
+      <div class="meta-header">
+        <span class="meta-platform-badge meta-platform-badge--meta">Meta Ads</span>
+        <span class="meta-label-text">CPV — ThruPlays</span>
+        <span class="meta-status meta-status--success">+8,0% &nbsp;✓</span>
+      </div>
+      <div class="meta-values-row">
+        <div><span class="meta-delivered count-up" data-target="15119">15.119</span><span class="meta-unit">ThruPlays</span></div>
+        <span class="meta-goal-text">meta: 14.000</span>
+      </div>
+      <div class="meta-bar-wrap">
+        <div class="meta-bar-fill meta-bar-fill--success" data-target-width="100" style="width:0%"></div>
+        <div class="meta-bar-goal-marker" style="left:92.6%"></div>
+      </div>
+    </div>
+
+    <div class="meta-item fade-in">
+      <div class="meta-header">
+        <span class="meta-platform-badge meta-platform-badge--google">Google</span>
+        <span class="meta-label-text">YouTube CPV — TrueViews</span>
+        <span class="meta-status meta-status--success">+51,7% &nbsp;✓</span>
+      </div>
+      <div class="meta-values-row">
+        <div><span class="meta-delivered count-up" data-target="37913">37.913</span><span class="meta-unit">TrueViews</span></div>
+        <span class="meta-goal-text">meta: 25.000</span>
+      </div>
+      <div class="meta-bar-wrap">
+        <div class="meta-bar-fill meta-bar-fill--success" data-target-width="100" style="width:0%"></div>
+        <div class="meta-bar-goal-marker" style="left:65.9%"></div>
+      </div>
+    </div>
+
+    <div class="meta-item fade-in">
+      <div class="meta-header">
+        <span class="meta-platform-badge meta-platform-badge--google">Google</span>
+        <span class="meta-label-text">Search CPC — Cliques</span>
+        <span class="meta-status meta-status--success">+232,3% &nbsp;✓</span>
+      </div>
+      <div class="meta-values-row">
+        <div><span class="meta-delivered count-up" data-target="2127">2.127</span><span class="meta-unit">cliques</span></div>
+        <span class="meta-goal-text">meta: 640</span>
+      </div>
+      <div class="meta-bar-wrap">
+        <div class="meta-bar-fill meta-bar-fill--success" data-target-width="100" style="width:0%"></div>
+        <div class="meta-bar-goal-marker" style="left:30.1%"></div>
+      </div>
+    </div>
+
+    <div class="meta-item fade-in">
+      <div class="meta-header">
+        <span class="meta-platform-badge meta-platform-badge--tiktok">TikTok</span>
+        <span class="meta-label-text">CPM — Impressões</span>
+        <span class="meta-status meta-status--warning">99,3% ⚠</span>
+      </div>
+      <div class="meta-values-row">
+        <div><span class="meta-delivered count-up" data-target="248269">248.269</span><span class="meta-unit">impressões</span></div>
+        <span class="meta-goal-text">meta: 250.000</span>
+      </div>
+      <div class="meta-bar-wrap">
+        <div class="meta-bar-fill meta-bar-fill--warning" data-target-width="99.3" style="width:0%"></div>
+        <div class="meta-bar-goal-marker" style="left:99.3%"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight-box success" style="margin-top:var(--space-2xl)">
+    <div class="insight-label">Destaque da campanha</div>
+    <p class="insight-text">4 de 5 objetivos superados. O Search CPC foi o grande destaque: entregou 3,3× a meta de cliques, capturando alta intenção de busca pelo tema "Viaduto Hortolândia" no período da inauguração.</p>
+  </div>
+
+  <div class="chart-container" style="margin-top:var(--space-2xl)">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Volume de entrega por objetivo</div>
+        <div class="chart-description">Entregue vs. meta por objetivo de compra. Cada plataforma em sua cor.</div>
+      </div>
+    </div>
+    <div class="chart-wrapper" style="height:280px">
+      <canvas id="chartMetasOverview"></canvas>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== META ADS ===== -->
+<section id="meta-ads" class="section">
+  <div class="platform-header">
+    <span class="platform-badge platform-badge--meta">Meta Ads</span>
+    <div class="section-label" style="margin-bottom:0">Facebook &amp; Instagram</div>
+  </div>
+  <h2 class="section-title fade-in">Alcance e <span style="color:var(--esq-blue)">Reconhecimento</span></h2>
+  <p class="section-subtitle fade-in">Dois objetivos distintos de compra: cobertura por CPM e visualizações completas por CPV. Campanha Viaduto Vila Real, público 35+.</p>
+
+  <!-- SUB A — CPM -->
+  <div class="subsection">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="platform-badge platform-badge--meta">CPM</span>
+      <h3 class="subsection-title">Cobertura / Reconhecimento</h3>
+    </div>
+    <p class="subsection-desc">Meta: 280.000 impressões &nbsp;→&nbsp; Entregue: <strong>347.859</strong> impressões (+24,2%)</p>
+
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value"><span class="count-up" data-target="347859">347.859</span></div>
+        <div class="kpi-change positive">↑ +24,2% da meta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Alcance único</div>
+        <div class="kpi-value"><span class="count-up" data-target="118847">118.847</span></div>
+        <div class="kpi-change neutral">pessoas alcançadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Frequência média</div>
+        <div class="kpi-value">2,93</div>
+        <div class="kpi-change neutral">exposições/pessoa</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ThruPlays (bônus)</div>
+        <div class="kpi-value"><span class="count-up" data-target="6781">6.781</span></div>
+        <div class="kpi-change positive">visualizações completas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CTR médio</div>
+        <div class="kpi-value">0,052%</div>
+        <div class="kpi-change neutral">cliques no link</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:var(--space-xl)">
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Impressões por faixa etária</div>
+            <div class="chart-description">Impressões e alcance por idade — público 35+.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartMetaCpmDemo"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Impressões por criativo</div>
+            <div class="chart-description">Entrega entre os dois vídeos CPM.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartMetaCpmAnuncios"></canvas></div>
+      </div>
+    </div>
+
+    <div class="insight-box" style="margin-top:var(--space-lg)">
+      <div class="insight-label">Insight</div>
+      <p class="insight-text">35–44 anos concentrou 45,2% das impressões CPM (157.422). O criativo <strong>"ATUALIZA AI, GOOGLE"</strong> capturou 63% das impressões (219.385), indicando que o apelo de humor e surpresa favorece a entrega algorítmica em campanhas de cobertura.</p>
+    </div>
+  </div>
+
+  <!-- SUB B — CPV -->
+  <div class="subsection">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="platform-badge platform-badge--meta">CPV</span>
+      <h3 class="subsection-title">Visualizações Completas</h3>
+    </div>
+    <p class="subsection-desc">Meta: 14.000 ThruPlays &nbsp;→&nbsp; Entregue: <strong>15.119</strong> ThruPlays (+8,0%)</p>
+
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card">
+        <div class="kpi-label">ThruPlays</div>
+        <div class="kpi-value"><span class="count-up" data-target="15119">15.119</span></div>
+        <div class="kpi-change positive">↑ +8,0% da meta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Alcance único</div>
+        <div class="kpi-value"><span class="count-up" data-target="50535">50.535</span></div>
+        <div class="kpi-change neutral">pessoas alcançadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value"><span class="count-up" data-target="120807">120.807</span></div>
+        <div class="kpi-change neutral">veiculações totais</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Engajamentos</div>
+        <div class="kpi-value"><span class="count-up" data-target="44806">44.806</span></div>
+        <div class="kpi-change positive">curtidas, shares, saves</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CTR médio</div>
+        <div class="kpi-value">0,162%</div>
+        <div class="kpi-change neutral">cliques no link</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:var(--space-xl)">
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">ThruPlays por faixa etária</div>
+            <div class="chart-description">Visualizações completas e alcance por idade — CPV.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartMetaCpvDemo"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">ThruPlays por criativo</div>
+            <div class="chart-description">Performance dos dois vídeos em visualizações completas.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartMetaCpvAnuncios"></canvas></div>
+      </div>
+    </div>
+
+    <div class="insight-box" style="margin-top:var(--space-lg)">
+      <div class="insight-label">Insight</div>
+      <p class="insight-text">35–44 anos liderou os ThruPlays com 8.324 (55% do total), seguido por 45–54 (33%). O criativo <strong>"ATUALIZA AI, GOOGLE"</strong> gerou 9.924 ThruPlays — 65,6% do total CPV — confirmando desempenho dominante em ambas as modalidades.</p>
+    </div>
+  </div>
+
+  <!-- CRIATIVOS DA CAMPANHA -->
+  <div class="subsection" style="margin-top:var(--space-2xl)">
+    <h3 class="subsection-title" style="margin-bottom:var(--space-sm)">Criativos da Campanha</h3>
+    <p class="subsection-desc" style="margin-bottom:var(--space-xl)">Os dois vídeos veicularam em ambas as modalidades — CPM e CPV — ao longo de toda a campanha.</p>
+
+    <div class="grid-2" style="gap:var(--space-xl);align-items:start">
+      <div class="creative-showcase fade-in" style="margin-top:0;flex-direction:column;gap:var(--space-md)">
+        <div class="creative-frame wide" style="width:100%;margin-bottom:var(--space-sm)">
+          <img src="assets/META ADS | ATUALIZA AI, GOOGLE.jpeg" alt="Criativo: Atualiza Aí Google">
+        </div>
+        <div class="creative-info" style="padding:0">
+          <div class="creative-tag">Criativo A · CPM + CPV</div>
+          <div class="creative-name">ATUALIZA AI, GOOGLE</div>
+          <p class="creative-desc">Vídeo com apelo de humor no formato "busca do Google". Criativo dominante: <strong>219.385 imp CPM</strong> (63% do total) e <strong>9.924 ThruPlays CPV</strong> (65,6%).</p>
+        </div>
+      </div>
+
+      <div class="creative-showcase fade-in" style="margin-top:0;flex-direction:column;gap:var(--space-md)">
+        <div class="creative-frame wide" style="width:100%;margin-bottom:var(--space-sm)">
+          <img src="assets/META ADS | VEM AÍ INAUGURAÇÃO VIADUTO.jpeg" alt="Criativo: Vem Aí Inauguração Viaduto">
+        </div>
+        <div class="creative-info" style="padding:0">
+          <div class="creative-tag">Criativo B · CPM + CPV</div>
+          <div class="creative-name">VEM AÍ INAUGURAÇÃO</div>
+          <p class="creative-desc">Vídeo de anúncio da inauguração do Viaduto da Vila Real em 13 de abril. <strong>128.474 imp CPM</strong> e <strong>5.195 ThruPlays CPV</strong> com forte engajamento na faixa 35–44 anos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== GOOGLE ADS ===== -->
+<section id="google-ads" class="section">
+  <div class="platform-header">
+    <span class="platform-badge platform-badge--google">Google Ads</span>
+    <div class="section-label" style="margin-bottom:0">YouTube &amp; Search</div>
+  </div>
+  <h2 class="section-title fade-in">Vídeo e <span style="color:var(--esq-orange)">Intenção de Busca</span></h2>
+  <p class="section-subtitle fade-in">Dois objetivos: visualizações pagas no YouTube (CPV) e cliques de alta intenção via Search (CPC). Vídeo: Inauguração Viaduto Monsenhor Décio Ravagnani.</p>
+
+  <!-- SUB A — YouTube CPV -->
+  <div class="subsection">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="platform-badge platform-badge--google-yt">YouTube CPV</span>
+      <h3 class="subsection-title">TrueViews</h3>
+    </div>
+    <p class="subsection-desc">Meta: 25.000 TrueViews &nbsp;→&nbsp; Entregue: <strong>37.913</strong> TrueViews (+51,7%)</p>
+
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card">
+        <div class="kpi-label">TrueViews</div>
+        <div class="kpi-value"><span class="count-up" data-target="37913">37.913</span></div>
+        <div class="kpi-change positive">↑ +51,7% da meta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value"><span class="count-up" data-target="245535">245.535</span></div>
+        <div class="kpi-change neutral">veiculações YouTube</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Engajamentos</div>
+        <div class="kpi-value"><span class="count-up" data-target="54653">54.653</span></div>
+        <div class="kpi-change positive">interações com o vídeo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conclusão total</div>
+        <div class="kpi-value">6,17%</div>
+        <div class="kpi-change neutral">assistiram até o fim</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CTR (vídeo)</div>
+        <div class="kpi-value">0,86%</div>
+        <div class="kpi-change positive">cliques no vídeo</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:var(--space-xl)">
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Retenção do vídeo (1m13s)</div>
+            <div class="chart-description">Taxa de visualização por quartil — quanto mais escuro, mais completo.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartYouTubeRetencao"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">TrueViews por faixa etária</div>
+            <div class="chart-description">TrueViews e impressões (÷10) por grupo de idade.</div>
+          </div>
+        </div>
+        <div class="chart-wrapper"><canvas id="chartYouTubeDemo"></canvas></div>
+      </div>
+    </div>
+
+    <div class="insight-box warning" style="margin-top:var(--space-lg)">
+      <div class="insight-label">Padrão de audiência</div>
+      <p class="insight-text">Ao contrário do Meta Ads, o YouTube apresenta engajamento crescente com a idade: 65+ e 45–54 lideram em TrueViews absolutos (7.768 e 7.496), sugerindo que moradores mais estabelecidos — que conhecem o histórico do viaduto — completam mais o vídeo.</p>
+    </div>
+
+    <!-- Creative YouTube -->
+    <div class="creative-showcase fade-in">
+      <div class="creative-info">
+        <div class="creative-tag">Vídeo YouTube</div>
+        <div class="creative-name">Inauguração Viaduto Monsenhor Décio Ravagnani</div>
+        <p class="creative-desc">Vídeo aéreo de <strong>1 minuto e 13 segundos</strong> mostrando o Viaduto da Vila Real e a cidade de Hortolândia. Gerou <strong>37.913 TrueViews</strong> com taxa de conclusão de 6,17% sobre 245.535 impressões.</p>
+      </div>
+      <div class="creative-frame wide">
+        <img src="assets/PRINT - YOUTUBE.jpeg" alt="YouTube: Inauguração Viaduto Hortolândia">
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB B — Search CPC -->
+  <div class="subsection">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="platform-badge platform-badge--google-search">Search CPC</span>
+      <h3 class="subsection-title">Cliques de Alta Intenção</h3>
+    </div>
+    <p class="subsection-desc">Meta: 640 cliques &nbsp;→&nbsp; Entregue: <strong>2.127</strong> cliques (+232,3%)</p>
+
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card">
+        <div class="kpi-label">Cliques totais</div>
+        <div class="kpi-value"><span class="count-up" data-target="2127">2.127</span></div>
+        <div class="kpi-change positive">↑ +232,3% da meta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Impressões Search</div>
+        <div class="kpi-value"><span class="count-up" data-target="20574">20.574</span></div>
+        <div class="kpi-change neutral">buscas impactadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CTR médio</div>
+        <div class="kpi-value">10,34%</div>
+        <div class="kpi-change positive">taxa de cliques</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Realização da meta</div>
+        <div class="kpi-value">332%</div>
+        <div class="kpi-change positive">superado em 3,3×</div>
+      </div>
+    </div>
+
+    <div class="insight-box success" style="margin-top:var(--space-xl)">
+      <div class="insight-label">Resultado expressivo</div>
+      <p class="insight-text">A campanha de Pesquisa entregou <strong>2.127 cliques</strong> a partir de <strong>20.574 impressões</strong>, com CTR de <strong>10,34%</strong> — muito acima da média para campanhas institucionais. Alta intenção de busca pelo tema "Viaduto Hortolândia" capturada durante o período da inauguração.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== TIKTOK ===== -->
+<section id="tiktok" class="section">
+  <div class="platform-header">
+    <span class="platform-badge platform-badge--tiktok">TikTok Ads</span>
+    <div class="section-label" style="margin-bottom:0">Carrossel</div>
+  </div>
+  <h2 class="section-title fade-in">Cobertura <span style="color:var(--esq-purple)">Jovem Adulto</span></h2>
+  <p class="section-subtitle fade-in">Campanha "Carrossel | Viaduto Vila Real" com identidade da Prefeitura de Hortolândia. Meta: 250.000 impressões.</p>
+
+  <p style="margin-bottom:var(--space-lg);color:#888;font-size:0.9rem">Meta: 250.000 impressões &nbsp;→&nbsp; Entregue: <strong style="color:#B07800">248.269</strong> impressões (99,3%)</p>
+
+  <div class="kpi-grid fade-in">
+    <div class="kpi-card">
+      <div class="kpi-label">Impressões</div>
+      <div class="kpi-value"><span class="count-up" data-target="248269">248.269</span></div>
+      <div class="kpi-change neutral">⚠ 99,3% da meta</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Alcance único</div>
+      <div class="kpi-value"><span class="count-up" data-target="51375">51.375</span></div>
+      <div class="kpi-change neutral">pessoas impactadas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Frequência</div>
+      <div class="kpi-value">4,83</div>
+      <div class="kpi-change positive">exposições/pessoa</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CTR</div>
+      <div class="kpi-value">1,93%</div>
+      <div class="kpi-change positive">acima da média</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cliques (destino)</div>
+      <div class="kpi-value"><span class="count-up" data-target="1982">1.982</span></div>
+      <div class="kpi-change positive">cliques no link</div>
+    </div>
+  </div>
+
+  <div class="chart-pair" style="margin-top:var(--space-xl)">
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Distribuição por gênero</div>
+          <div class="chart-description">Split de impressões — feminino vs. masculino.</div>
+        </div>
+      </div>
+      <div class="chart-wrapper chart-wrapper--small"><canvas id="chartTikTokGenero"></canvas></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Impressões por faixa etária</div>
+          <div class="chart-description">25–34 (destaque) lidera com 38,4% das impressões.</div>
+        </div>
+      </div>
+      <div class="chart-wrapper chart-wrapper--small"><canvas id="chartTikTokIdade"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Creative TikTok -->
+  <div class="creative-showcase fade-in" style="margin-top:var(--space-xl)">
+    <div class="creative-info">
+      <div class="creative-tag">Criativo TikTok</div>
+      <div class="creative-name">Explicando o Viaduto da Vila Real com Gatinhos</div>
+      <p class="creative-desc">Carrossel em formato nativo do TikTok com abordagem de humor e educação. Gerou <strong>248.269 impressões</strong> com CTR de 1,93% — mais de 2× acima da média de mercado para CPM nativo. Frequência de 4,83 exposições por pessoa indica boa memorização da mensagem.</p>
+    </div>
+    <div class="creative-frame">
+      <img src="assets/PRINT - TIKTOK.jpeg" alt="TikTok: Explicando o Viaduto com Gatinhos">
+    </div>
+  </div>
+
+  <div class="insight-box warning" style="margin-top:var(--space-lg)">
+    <div class="insight-label">Diferencial demográfico</div>
+    <p class="insight-text">O TikTok alcançou um perfil complementar ao Meta e YouTube: 25–34 anos representou 38,4% das impressões, enquanto nas outras plataformas os adultos 35–54 dominaram. As plataformas se complementam demograficamente, ampliando a cobertura etária total da campanha.</p>
+  </div>
+
+</section>
+
+<!-- ===== DIAGNÓSTICO ===== -->
+<section id="diagnostico" class="section">
+  <div class="section-label">Análise</div>
+  <h2 class="section-title fade-in">Diagnóstico <span style="color:var(--esq-blue)">da Campanha</span></h2>
+
+  <div class="diag-grid">
+    <div class="diag-card positive fade-in">
+      <div class="diag-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00884D" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Pontos Fortes
+      </div>
+      <ul class="diag-list">
+        <li>Search CPC superou a meta em 232% — 2.127 cliques com CTR de 11,07%, reflexo de altíssima intenção de busca no período da inauguração do Viaduto Vila Real.</li>
+        <li>YouTube CPV entregou +51,7% da meta (37.913 TrueViews), com engajamento crescente nas faixas 45–54 e 65+, confirmando relevância do tema para moradores mais estabelecidos.</li>
+        <li>O criativo "ATUALIZA AI, GOOGLE" foi dominante em ambas as modalidades Meta: 63% das impressões CPM e 65,6% dos ThruPlays CPV, mostrando consistência de performance.</li>
+        <li>Distribuição demográfica complementar entre plataformas: Meta e YouTube concentraram 35–64 anos; TikTok atingiu 25–34 com 38,4%, ampliando a cobertura etária total.</li>
+        <li>TikTok com CTR de 1,93% — mais de 2× acima da média de mercado para CPM nativo — indicando alta relevância criativa do carrossel com o formato educativo/humor.</li>
+      </ul>
+    </div>
+    <div class="diag-card attention fade-in">
+      <div class="diag-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B07800" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Pontos de Atenção
+      </div>
+      <ul class="diag-list">
+        <li>Search Alternativo e Search #2 IG somaram apenas 68 cliques (3,2% do total Search) com CTR de 3–4%. Campanhas de Pesquisa tradicional mostraram baixa eficiência frente ao formato de Geração de Demanda.</li>
+        <li>Retenção YouTube cai de 13,47% (25% do vídeo) para 6,17% (100%) — drop de 54% entre o primeiro e o último quartil. Padrão esperado para 1m13s em formato skippable, mas indica oportunidade para versões mais curtas.</li>
+        <li>A faixa 18–34 no YouTube gerou apenas 875 TrueViews (2,3% do total), evidenciando menor engajamento jovem nessa plataforma e reforçando a importância do TikTok para complementar esse perfil etário.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <img src="assets/logo-esquina.png" alt="Esquina" style="height:60px;width:auto;margin-bottom:var(--space-md);">
+  <p class="footer-text">Relatório de Campanha &nbsp;·&nbsp; Prefeitura Municipal de Hortolândia &nbsp;·&nbsp; Novo Viaduto &nbsp;·&nbsp; Abr–Mai 2026</p>
+  <p class="footer-text" style="margin-top:4px">Produzido por Esquina — Agência de Performance</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/charts.js"></script>
+
+</body>
+</html>

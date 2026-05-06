@@ -1,0 +1,11 @@
+{
+  "name": "pmh-relatorio-pdf",
+  "version": "1.0.0",
+  "description": "Gerador de PDF para relatório PMH Novo Viaduto",
+  "scripts": {
+    "pdf": "node generate-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0"
+  }
+}
